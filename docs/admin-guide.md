@@ -2,8 +2,8 @@
 
 สำหรับครูและนักเรียนที่ได้รับสิทธิ์เป็นแอดมิน อ่านจบแล้วควรจัดการแข่งขันได้ตั้งแต่เพิ่มทีมจนจบนัดชิง
 
-เว็บแอดมิน (หลังบ้าน): **https://yorsor-league-admin.vercel.app**
-เว็บที่คนทั่วไปดู: **https://yorsor-league.vercel.app**
+เว็บแอดมิน (หลังบ้าน): **https://lansai-sport-leagues-admin.vercel.app**
+เว็บที่คนทั่วไปดู: **https://lansai-sport-leagues.vercel.app**
 
 ---
 
@@ -62,7 +62,7 @@
 
 <img src="images/admin-login.jpg" width="230" align="right" alt="หน้าเข้าสู่ระบบ">
 
-1. เปิด **https://yorsor-league-admin.vercel.app**
+1. เปิด **https://lansai-sport-leagues-admin.vercel.app**
 2. กด **เข้าสู่ระบบด้วย Google (บัญชีโรงเรียน)**
 3. เลือกบัญชีที่ลงท้ายด้วย `@yorsor.ac.th`
 

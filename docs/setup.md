@@ -6,8 +6,8 @@
 
 | ส่วน | บริการ | ที่อยู่ปัจจุบัน |
 |---|---|---|
-| เว็บสาธารณะ (`apps/web`) | Vercel (แผนฟรี) | https://yorsor-league.vercel.app |
-| เว็บแอดมิน (`apps/admin`) | Vercel (แผนฟรี) | https://yorsor-league-admin.vercel.app |
+| เว็บสาธารณะ (`apps/web`) | Vercel (แผนฟรี) | https://lansai-sport-leagues.vercel.app |
+| เว็บแอดมิน (`apps/admin`) | Vercel (แผนฟรี) | https://lansai-sport-leagues-admin.vercel.app |
 | ฐานข้อมูล + ล็อกอิน + ไฟล์โลโก้ | Supabase (แผนฟรี, สิงคโปร์) | โปรเจกต์ `nqqpljlhtomzhrkynpoa` |
 
 ---
@@ -32,8 +32,8 @@
    ถ้าจะให้ครูใช้รหัส 6 หลักจริง ต้องตั้ง **Project Settings → Authentication → SMTP Settings** เป็นบริการส่งอีเมลของตัวเอง
    (เช่น Resend หรือ Gmail ของโรงเรียน) ถ้าใช้แต่ Google login ข้ามข้อนี้ได้
 5. **Authentication → URL Configuration**
-   - **Site URL**: `https://yorsor-league-admin.vercel.app`
-   - **Redirect URLs**: `https://yorsor-league-admin.vercel.app/**` (และ `http://localhost:3001/**` ถ้ารันในเครื่อง)
+   - **Site URL**: `https://lansai-sport-leagues-admin.vercel.app`
+   - **Redirect URLs**: `https://lansai-sport-leagues-admin.vercel.app/**` (และ `http://localhost:3001/**` ถ้ารันในเครื่อง)
 
 ## ข. Google login
 
@@ -46,7 +46,7 @@
 
 ## ค. Vercel (2 โปรเจกต์จาก repo เดียว)
 
-ที่ [vercel.com/new](https://vercel.com/new) → Import `LumielX/YorSor-League` **สองครั้ง**:
+ที่ [vercel.com/new](https://vercel.com/new) → Import `LumielX/LANSAI-SPORT-LEAGUES` **สองครั้ง**:
 
 | | เว็บสาธารณะ | เว็บแอดมิน |
 |---|---|---|
