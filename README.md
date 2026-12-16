@@ -1,4 +1,4 @@
-# YorSor-League
+# LANSAI SPORT LEAGUES
 
 เว็บติดตามผลการแข่งขันกีฬาภายใน (ฟุตซอล · บาสเกตบอล) ของ **โรงเรียนหาดใหญ่วิทยาลัยสมบูรณ์กุลกันยา**
 ดูอันดับ ตารางแข่ง ผลสด และสายแข่งรอบแพ้คัดออกได้จากมือถือ โดยไม่ต้องล็อกอิน
@@ -8,10 +8,10 @@
 > สถานะ: พัฒนาเสร็จและขึ้นเว็บจริงแล้ว เตรียมใช้ในการแข่งขันฤดูกาล 2570 · ภาพในหน้านี้เป็นข้อมูลตัวอย่าง
 
 <p>
-<img src="docs/evidence/phase5/375-home.jpg" width="200" alt="หน้าโฮม">
-<img src="docs/evidence/phase5/375-standings-futsal-lower.jpg" width="200" alt="หน้าอันดับแยกสาย">
-<img src="docs/evidence/phase5/375-fixtures-results-forfeit-bye-penalties.jpg" width="200" alt="ผลการแข่งขัน">
-<img src="docs/evidence/phase5/375-bracket-scrolls-sideways.jpg" width="200" alt="สายแข่งรอบแพ้คัดออก">
+<img src="docs/images/home.jpg" width="200" alt="หน้าโฮม">
+<img src="docs/images/standings.jpg" width="200" alt="หน้าอันดับแยกสาย">
+<img src="docs/images/results.jpg" width="200" alt="ผลการแข่งขัน">
+<img src="docs/images/bracket.jpg" width="200" alt="สายแข่งรอบแพ้คัดออก">
 </p>
 
 ---
@@ -38,7 +38,7 @@
 - **ผลสด** — แอดมินกดบันทึกที่ข้างสนาม คนดูเห็นสกอร์เปลี่ยนเองภายในประมาณ 2 วินาที
 - ออกแบบให้ใช้บนมือถือเป็นหลัก ใช้สีประจำโรงเรียน (กรมท่า–เหลือง) และภาษาไทยทั้งหมด
 
-<img src="docs/evidence/phase5/home-1280.png" width="820" alt="หน้าโฮมบนคอมพิวเตอร์">
+<img src="docs/images/home-desktop.png" width="820" alt="หน้าโฮมบนคอมพิวเตอร์">
 
 ### สำหรับแอดมิน
 

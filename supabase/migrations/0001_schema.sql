@@ -1,4 +1,4 @@
--- YorSor-League core schema (spec §5, §6)
+-- LANSAI SPORT LEAGUES core schema (spec §5, §6)
 create extension if not exists citext with schema extensions;
 create extension if not exists pgtap with schema extensions;
 

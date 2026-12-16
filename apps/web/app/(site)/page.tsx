@@ -20,8 +20,8 @@ export default function Home() {
         <div className="mx-auto flex max-w-2xl items-center gap-2.5 px-4 py-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/school-logo-160.webp" alt="" width={30} height={30} className="size-[30px]" />
-          <b className="text-[17px] font-bold">YorSor-League</b>
-          <nav className="ml-auto flex text-[14px] text-[#c3d1ea]" aria-label="เมนูหลัก">
+          <b className="min-w-0 text-balance text-[15px] font-bold leading-tight sm:text-[17px]">LANSAI <span className="whitespace-nowrap">SPORT LEAGUES</span></b>
+          <nav className="ml-auto flex shrink-0 text-[14px] text-[#c3d1ea]" aria-label="เมนูหลัก">
             <Link href="/standings" className="rounded-md px-2 py-2 hover:text-white">อันดับ</Link>
             <Link href="/fixtures" className="rounded-md px-2 py-2 hover:text-white">ตารางแข่ง</Link>
           </nav>
@@ -30,7 +30,7 @@ export default function Home() {
       <section className="relative bg-navy-deep px-5 pb-7 pt-6 text-center text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[5px] after:bg-gold">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/school-logo-512.webp" alt="ตราโรงเรียนหาดใหญ่วิทยาลัยสมบูรณ์กุลกันยา" width={112} height={112} className="mx-auto mb-3 size-28" fetchPriority="high" />
-        <h1 className="text-[36px] font-extrabold leading-[1.05] tracking-[-0.02em]">YorSor<span className="text-gold">-</span>League</h1>
+        <h1 className="text-[36px] font-extrabold leading-[1.1]">LANSAI <span className="whitespace-nowrap"><span className="text-gold">SPORT</span> LEAGUES</span></h1>
         <p className="mt-2 text-[14px] text-[#c3d1ea]">การแข่งขันกีฬาภายใน · ฟุตซอล · บาสเกตบอล</p>
         <div className="mx-auto mt-5 flex max-w-sm gap-2.5">
           <Link href="/standings" className="flex h-12 flex-1 items-center justify-center rounded-[10px] bg-gold text-[15px] font-semibold text-navy-ink">ดูอันดับ</Link>

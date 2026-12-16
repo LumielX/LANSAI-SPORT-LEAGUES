@@ -45,11 +45,11 @@ The school's own league, presented with the gravity of a professional league sit
 
 ## Brand Commitments
 
-- Name: **YorSor-League** (exact spelling and hyphen).
+- Name: **LANSAI SPORT LEAGUES** (exact spelling, all capitals; renamed from YorSor-League on 16 Dec 2026).
 - Colours pinned by the owner: navy `#103D7A` and yellow `#EDCF55`; supporting white / dark grey; green and red for win/loss; light grey for draws.
 - School crest: `assets/school-logo.png` (transparent background, navy and gold trident-and-lotus emblem with a gold ribbon reading the school name) and `assets/school-logo.webp` (white background). Use as supplied; never redraw.
 - Feel of standings/fixtures: like a professional football league site, but entirely in our own brand. Never use any real league's logo, typeface, name or imagery.
-- Credit line `Created by Narawit Luekhajon` only at the bottom of the public home page, plain, unlinked, unobtrusive. No credit on other pages or on the admin site.
+- Credit line `Created by Narawit Luekhajon` at the bottom of every public page, plain, unlinked, unobtrusive. No credit on the admin site.
 - Visual direction chosen by the owner: the category standard (professional football league site) played straight and executed at full craft in our brand. Craft bar: the major professional football league websites the owner referenced. Convention is the commitment; no smuggled quirks.
 - Typeface wish from the brief: a modern, very legible Thai face (Kanit / Prompt / IBM Plex Sans Thai suggested by the owner).
 

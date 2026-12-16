@@ -29,7 +29,7 @@
 - Files: `apps/web/{package.json,next.config.ts,tsconfig.json,postcss.config.mjs,app/layout.tsx,app/globals.css,.env.example}` + `apps/web/.env.local` (ไม่ commit)
 - `next.config.ts`: `transpilePackages: ['@yorsor/core']`, `images.remotePatterns` สำหรับ `*.supabase.co/storage/v1/object/public/team-logos/**`
 - `globals.css`: Tailwind 4 `@import "tailwindcss"` + `@theme` tokens จาก `design/mockups/base.css` (navy/gold/win/loss/draw/ink…) + selection/scrollbar/focus-ring theming
-- `layout.tsx`: `lang="th"`, Prompt (400–800) ผ่าน `next/font/google`, metadata title "YorSor-League"
+- `layout.tsx`: `lang="th"`, Prompt (400–800) ผ่าน `next/font/google`, metadata title "LANSAI SPORT LEAGUES"
 - ✔ `npm run build -w apps/web` ผ่าน, `npm run dev -w apps/web` เปิดหน้าได้ · Commit `chore(web): scaffold Next.js 16 public site`
 
 ### T2: Data layer + JSON API

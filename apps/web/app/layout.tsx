@@ -10,15 +10,15 @@ const prompt = Prompt({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'YorSor-League', template: '%s · YorSor-League' },
+  title: { default: 'LANSAI SPORT LEAGUES', template: '%s · LANSAI SPORT LEAGUES' },
   description: 'อันดับและตารางแข่งกีฬาภายใน โรงเรียนหาดใหญ่วิทยาลัยสมบูรณ์กุลกันยา',
   icons: { icon: '/icon.png' },
   // Link previews (LINE, Facebook, Discord). The image is app/opengraph-image.png.
   openGraph: {
     type: 'website',
     locale: 'th_TH',
-    siteName: 'YorSor-League',
-    title: 'YorSor-League',
+    siteName: 'LANSAI SPORT LEAGUES',
+    title: 'LANSAI SPORT LEAGUES',
     description: 'อันดับและตารางแข่งกีฬาภายใน โรงเรียนหาดใหญ่วิทยาลัยสมบูรณ์กุลกันยา',
   },
   twitter: { card: 'summary_large_image' },

@@ -1,4 +1,4 @@
-# ติดตั้ง deploy และดูแลระบบ YorSor-League
+# ติดตั้ง deploy และดูแลระบบ LANSAI SPORT LEAGUES
 
 สำหรับเจ้าของระบบและนักพัฒนา (คู่มือการใช้งานสำหรับแอดมินอยู่ที่ [admin-guide.md](admin-guide.md))
 
@@ -27,7 +27,7 @@
 2. **Authentication → Sign In / Providers**
    - **Email**: เปิดไว้ และเปิด **Confirm email** — ระบบนับเป็นแอดมินเฉพาะอีเมลที่ยืนยันแล้ว
 3. **Authentication → Email Templates** → **Magic Link** และ **Confirm signup**: ใส่ `{{ .Token }}` ในเนื้อหา เช่น
-   `รหัสเข้าสู่ระบบหลังบ้าน YorSor-League ของคุณคือ {{ .Token }}`
+   `รหัสเข้าสู่ระบบหลังบ้าน LANSAI SPORT LEAGUES ของคุณคือ {{ .Token }}`
 4. **ระบบส่งอีเมลของ Supabase แผนฟรีส่งได้เฉพาะอีเมลของสมาชิกในทีมโปรเจกต์ และไม่กี่ฉบับต่อชั่วโมง**
    ถ้าจะให้ครูใช้รหัส 6 หลักจริง ต้องตั้ง **Project Settings → Authentication → SMTP Settings** เป็นบริการส่งอีเมลของตัวเอง
    (เช่น Resend หรือ Gmail ของโรงเรียน) ถ้าใช้แต่ Google login ข้ามข้อนี้ได้
@@ -38,7 +38,7 @@
 ## ข. Google login
 
 1. [Google Cloud Console](https://console.cloud.google.com/) → สร้างโปรเจกต์ → **APIs & Services → OAuth consent screen**
-   ชื่อแอป `YorSor-League`, อีเมลติดต่อ, scope แค่ `email` `profile` `openid` → Publish
+   ชื่อแอป `LANSAI SPORT LEAGUES`, อีเมลติดต่อ, scope แค่ `email` `profile` `openid` → Publish
    (ถ้าใช้ Google Workspace ของโรงเรียนสร้าง เลือก **Internal** ได้ จะจำกัดเฉพาะบัญชีโรงเรียน)
 2. **Credentials → Create credentials → OAuth client ID** → Web application
    **Authorized redirect URIs**: `https://nqqpljlhtomzhrkynpoa.supabase.co/auth/v1/callback`

@@ -14,7 +14,7 @@ export function SiteHeader({ subtitle, active, query }: { subtitle?: string; act
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/school-logo-160.webp" alt="ตราโรงเรียนหาดใหญ่วิทยาลัยสมบูรณ์กุลกันยา" width={40} height={40} className="size-10 shrink-0" />
           <span className="min-w-0">
-            <span className="block text-[18px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[20px]">YorSor-League</span>
+            <span className="block text-[13px] font-extrabold leading-tight min-[360px]:text-[15px] sm:text-[20px]">LANSAI <span className="whitespace-nowrap">SPORT LEAGUES</span></span>
             {subtitle && <span className="block truncate text-[13px] text-[#c3d1ea]">{subtitle}</span>}
           </span>
         </Link>

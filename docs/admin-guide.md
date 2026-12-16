@@ -1,4 +1,4 @@
-# คู่มือแอดมิน YorSor-League
+# คู่มือแอดมิน LANSAI SPORT LEAGUES
 
 สำหรับครูและนักเรียนที่ได้รับสิทธิ์เป็นแอดมิน อ่านจบแล้วควรจัดการแข่งขันได้ตั้งแต่เพิ่มทีมจนจบนัดชิง
 
@@ -60,7 +60,7 @@
 
 ## 2. เข้าสู่ระบบ
 
-<img src="evidence/phase5/375-admin-login.jpg" width="230" align="right" alt="หน้าเข้าสู่ระบบ">
+<img src="images/admin-login.jpg" width="230" align="right" alt="หน้าเข้าสู่ระบบ">
 
 1. เปิด **https://yorsor-league-admin.vercel.app**
 2. กด **เข้าสู่ระบบด้วย Google (บัญชีโรงเรียน)**

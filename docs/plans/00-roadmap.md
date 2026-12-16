@@ -1,8 +1,8 @@
-# YorSor-League — แผนงานรวม (Roadmap)
+# LANSAI SPORT LEAGUES — แผนงานรวม (Roadmap)
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement each phase plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** สร้าง YorSor-League ตาม `docs/spec.md` เป็น 2 เว็บ (สาธารณะ + แอดมิน) บน Supabase + Vercel แบบฟรี
+**Goal:** สร้าง LANSAI SPORT LEAGUES ตาม `docs/spec.md` เป็น 2 เว็บ (สาธารณะ + แอดมิน) บน Supabase + Vercel แบบฟรี
 
 **Architecture:** npm workspaces monorepo · `packages/core` = logic คิดแต้ม/จัดอันดับ/จัดกลุ่มแมตช์ (TypeScript ล้วน มีเทสต์) · `supabase/` = schema, RLS, trigger, เทสต์ pgTAP · `apps/web` = เว็บสาธารณะ Next.js อ่านอย่างเดียว · `apps/admin` = เว็บแอดมิน Next.js เขียนผ่าน supabase-js โดยให้ RLS เป็นตัวบังคับสิทธิ์ · `packages/ui` = คอมโพเนนต์และ design tokens ที่ใช้ร่วมกัน
 
@@ -16,7 +16,7 @@
 - ใช้โปรเจกต์ Supabase เดียว (แผนฟรีมีได้ 2 โปรเจกต์ที่ active) ระหว่างพัฒนาโหลดข้อมูลตัวอย่าง (seed) ได้ และมีสคริปต์ล้างข้อมูลตัวอย่างก่อนใช้จริง
 
 ## Global Constraints (ใช้กับทุก phase)
-- ภาษา UI: ไทยล้วน ยกเว้น `YorSor-League` และ `Created by Narawit Luekhajon`
+- ภาษา UI: ไทยล้วน ยกเว้น `LANSAI SPORT LEAGUES` และ `Created by Narawit Luekhajon`
 - เครดิตแสดง **ล่างสุดของทุกหน้าในเว็บสาธารณะ** ไม่มีลิงก์ (แก้ 11 ธ.ค. 2569 เดิมเฉพาะหน้าโฮม)
 - สี: กรมท่า `#103D7A`, เหลือง `#EDCF55` · tokens อื่นตาม `design/mockups/base.css`
 - ฟอนต์: Prompt (ผ่าน `next/font/google`)
