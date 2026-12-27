@@ -1,4 +1,25 @@
-import { DEFAULT_POINTS_RULES, DIVISIONS, divisionsOf, parseSelection, toDivisionId } from '../src/index';
+import { DEFAULT_POINTS_RULES, DIVISIONS, availableDivisions, availableSports, divisionsOf, parseSelection, selectDivision, toDivisionId } from '../src/index';
+
+describe('sport visibility', () => {
+  it('keeps only basketball and falls back from a saved futsal link', () => {
+    const ids = availableDivisions(DIVISIONS.filter((d) => d.sport === 'basketball').reverse());
+    expect(availableSports(ids)).toEqual(['basketball']);
+    expect(selectDivision(ids, 'futsal-upper')).toBe('basketball-lower');
+    expect(selectDivision(ids, 'basketball-women')).toBe('basketball-women');
+  });
+
+  it('hides all three basketball divisions together', () => {
+    const ids = availableDivisions(DIVISIONS.filter((d) => d.sport === 'futsal'));
+    expect(availableSports(ids)).toEqual(['futsal']);
+    expect(selectDivision(ids, 'basketball-women')).toBe('futsal-lower');
+  });
+
+  it('shows no sport if both are hidden and restores the default order', () => {
+    expect(selectDivision([], undefined)).toBeNull();
+    expect(availableSports([])).toEqual([]);
+    expect(availableSports(availableDivisions(DIVISIONS))).toEqual(['futsal', 'basketball']);
+  });
+});
 
 describe('divisions', () => {
   it('lists divisions per sport in spec order', () => {

@@ -1,15 +1,16 @@
 import { notFound } from 'next/navigation';
 import { MatchFormView } from '@/components/MatchFormView';
 import { PageHead } from '@/components/PageHead';
-import { divisionFromParam, divisionLabel, loadDivision } from '@/lib/data';
+import { divisionLabel, loadDivision } from '@/lib/data';
 import { fromMatch } from '@/lib/matchForm';
 
 export const metadata = { title: 'แก้ไขแมตช์' };
 
 export default async function EditMatch({ params, searchParams }: PageProps<'/matches/[id]/edit'>) {
   const { id } = await params;
-  const div = divisionFromParam((await searchParams).div);
-  const d = await loadDivision(div);
+  const d = await loadDivision((await searchParams).div, true);
+  if (!d) return <p className="p-4">กีฬานี้ไม่ได้เปิดให้จัดการ</p>;
+  const div = d.divisionId;
   const m = d.matches.find((x) => x.id === id);
   if (!m || !d.season) notFound();
   return (

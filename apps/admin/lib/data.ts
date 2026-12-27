@@ -1,6 +1,6 @@
 import 'server-only';
 import {
-  DIVISIONS, SPORTS, toGroup, toMatch, toRule, toTeam,
+  DIVISIONS, SPORTS, availableDivisions, selectDivision, toGroup, toMatch, toRule, toTeam,
   type DivisionId, type Group, type GroupRow, type Match, type MatchRow, type PointsRule, type Team, type TeamRow,
 } from '@yorsor/core';
 import { SUPABASE_URL } from './env';
@@ -14,11 +14,9 @@ export async function requireAdmin() {
   const { supabase, user, role } = await currentAdmin();
   if (!user) redirect('/login');
   if (!role) redirect('/no-access');
-  return supabase;
-}
-
-export function divisionFromParam(div: unknown): DivisionId {
-  return DIVISIONS.some((d) => d.id === div) ? (div as DivisionId) : 'futsal-lower';
+  const { data, error } = await supabase.from('divisions').select('id');
+  if (error) throw error;
+  return { supabase, divisions: availableDivisions(data) };
 }
 
 export function divisionLabel(id: DivisionId): string {
@@ -27,6 +25,7 @@ export function divisionLabel(id: DivisionId): string {
 }
 
 export interface DivisionData {
+  divisions: DivisionId[];
   season: { id: string; name: string } | null;
   divisionId: DivisionId;
   teams: Team[];
@@ -37,11 +36,14 @@ export interface DivisionData {
 }
 
 /** Everything admin pages need for one division of the current season, read as the signed-in admin. */
-export async function loadDivision(divisionId: DivisionId): Promise<DivisionData> {
-  const supabase = await requireAdmin();
+export async function loadDivision(requested: unknown, exact = false): Promise<DivisionData | null> {
+  const { supabase, divisions } = await requireAdmin();
+  const divisionId = selectDivision(divisions, requested);
+  // Never redirect an old edit/create link into a different sport.
+  if (!divisionId || (exact && requested && requested !== divisionId)) return null;
   const { data: season, error } = await supabase.from('seasons').select('id, name').eq('is_current', true).maybeSingle();
   if (error) throw new Error(error.message);
-  const base: DivisionData = { season, divisionId, teams: [], groups: [], matches: [], rule: { win: 3, draw: 1, loss: 0 }, bracketSize: null };
+  const base: DivisionData = { season, divisions, divisionId, teams: [], groups: [], matches: [], rule: { win: 3, draw: 1, loss: 0 }, bracketSize: null };
   if (!season) return base;
   const [t, g, m, r, b] = await Promise.all([
     supabase.from('teams').select('id, name, color, logo_path, group_id, eliminated_override').eq('season_id', season.id).eq('division_id', divisionId).order('name'),

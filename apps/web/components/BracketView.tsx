@@ -1,8 +1,8 @@
 import { bangkokDateKey, formatThaiDate, formatTime, type BracketMatchView, type SideView, type Team } from '@yorsor/core';
 import { Badge, ChevronRight, TeamLogo } from '@yorsor/ui';
-import type { getDivisionView } from '@/lib/data';
+import type { DivisionView } from '@/lib/data';
 
-type Bracket = NonNullable<Awaited<ReturnType<typeof getDivisionView>>['bracket']>;
+type Bracket = NonNullable<DivisionView['bracket']>;
 
 const TINT = { win: 'bg-win-tint', loss: 'bg-loss-tint', draw: 'bg-draw-tint' } as const;
 

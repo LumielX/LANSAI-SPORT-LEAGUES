@@ -44,3 +44,17 @@ export function useLive({ divisionId, onSignal }: { divisionId: string | null; o
 
 /** Spread simultaneous refetches over ~1.5 s so one save does not reach the server as one spike. */
 export const jitter = () => new Promise((r) => setTimeout(r, Math.random() * 1_500));
+
+/** A rapid hide/show can beat the short version cache. Retry once after it expires
+ * because a healthy realtime channel has no periodic poll to correct stale data. */
+export async function readLive<T>(url: string, behind: (value: T) => boolean): Promise<T> {
+  async function read(): Promise<T> {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('โหลดข้อมูลไม่สำเร็จ');
+    return res.json();
+  }
+  const data = await read();
+  if (!behind(data)) return data;
+  await new Promise((resolve) => setTimeout(resolve, 2_100));
+  return read();
+}

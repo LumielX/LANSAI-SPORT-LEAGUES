@@ -2,15 +2,15 @@ import { DIVISIONS, SPORTS, divisionsOf, type DivisionKey, type SportKey } from 
 import Link from 'next/link';
 
 /** Sport tabs (white on navy, gold underline) + division pills. Plain links: works before JS loads, state lives in the URL. */
-export function SportSelector({ basePath, sport, div, extra = {} }: {
-  basePath: string; sport: SportKey; div: DivisionKey; extra?: Record<string, string>;
+export function SportSelector({ basePath, sports, sport, div, extra = {} }: {
+  basePath: string; sports: SportKey[]; sport: SportKey; div: DivisionKey; extra?: Record<string, string>;
 }) {
   const href = (s: SportKey, d: DivisionKey) => `${basePath}?${new URLSearchParams({ sport: s, div: d, ...extra })}`;
   return (
     <div>
       <div className="bg-navy">
         <nav className="mx-auto flex max-w-5xl gap-6 px-4 text-[15px] font-medium" aria-label="เลือกกีฬา">
-          {SPORTS.map((s) => {
+          {SPORTS.filter((s) => sports.includes(s.key)).map((s) => {
             const on = s.key === sport;
             const keys = divisionsOf(s.key);
             return (

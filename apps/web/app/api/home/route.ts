@@ -8,6 +8,6 @@ export async function GET(req: Request) {
   let versions = await getVersions();
   if (wanted && isAhead(wanted, versionKeyOf(versions))) versions = await getVersionsNow();
   const key = versionKeyOf(versions);
-  const view = await getHomeView(versions.season, key, bangkokDateKey(new Date().toISOString()));
-  return Response.json(view, { headers: { 'Cache-Control': wanted && wanted === key ? 'public, s-maxage=60' : 'public, s-maxage=5' } });
+  const view = await getHomeView(versions.season, key, bangkokDateKey(new Date().toISOString()), versions.divisions);
+  return Response.json(view, { headers: { 'Cache-Control': wanted && wanted !== key ? 'no-store' : 'public, s-maxage=5' } });
 }

@@ -1,14 +1,15 @@
 import { notFound } from 'next/navigation';
 import { PageHead } from '@/components/PageHead';
 import { TeamForm } from '@/components/TeamForm';
-import { divisionFromParam, divisionLabel, loadDivision } from '@/lib/data';
+import { divisionLabel, loadDivision } from '@/lib/data';
 
 export const metadata = { title: 'แก้ไขทีม' };
 
 export default async function EditTeam({ params, searchParams }: PageProps<'/teams/[id]'>) {
   const { id } = await params;
-  const div = divisionFromParam((await searchParams).div);
-  const d = await loadDivision(div);
+  const d = await loadDivision((await searchParams).div, true);
+  if (!d) return <p className="p-4">กีฬานี้ไม่ได้เปิดให้จัดการ</p>;
+  const div = d.divisionId;
   const team = d.teams.find((t) => t.id === id);
   if (!team || !d.season) notFound();
   const hasMatches = d.matches.some((m) => m.homeTeamId === id || m.awayTeamId === id);

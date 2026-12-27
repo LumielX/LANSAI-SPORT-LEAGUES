@@ -1,15 +1,16 @@
 import { bracketLayout, nextMatchNumber, type BracketSize } from '@yorsor/core';
 import { MatchFormView } from '@/components/MatchFormView';
 import { PageHead } from '@/components/PageHead';
-import { divisionFromParam, divisionLabel, loadDivision } from '@/lib/data';
+import { divisionLabel, loadDivision } from '@/lib/data';
 import { emptyForm } from '@/lib/matchForm';
 
 export const metadata = { title: 'เพิ่มแมตช์' };
 
 export default async function NewMatch({ searchParams }: PageProps<'/matches/new'>) {
   const sp = await searchParams;
-  const div = divisionFromParam(sp.div);
-  const d = await loadDivision(div);
+  const d = await loadDivision(sp.div, true);
+  if (!d) return <p className="p-4">กีฬานี้ไม่ได้เปิดให้จัดการ</p>;
+  const div = d.divisionId;
   if (!d.season) return <p className="p-4">ยังไม่มีฤดูกาลปัจจุบัน</p>;
   const initial = emptyForm(nextMatchNumber(d.matches.map((m) => m.number)));
   const slot = Number(sp.slot);

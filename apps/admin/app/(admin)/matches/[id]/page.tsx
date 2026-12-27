@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { QuickScore } from '@/components/QuickScore';
-import { divisionFromParam, divisionLabel, loadDivision } from '@/lib/data';
+import { divisionLabel, loadDivision } from '@/lib/data';
 
 export const metadata = { title: 'กรอกผล' };
 
 export default async function MatchPage({ params, searchParams }: PageProps<'/matches/[id]'>) {
   const { id } = await params;
-  const div = divisionFromParam((await searchParams).div);
-  const d = await loadDivision(div);
+  const d = await loadDivision((await searchParams).div, true);
+  if (!d) return <p className="p-4">กีฬานี้ไม่ได้เปิดให้จัดการ</p>;
+  const div = d.divisionId;
   const m = d.matches.find((x) => x.id === id);
   if (!m) notFound();
   return (

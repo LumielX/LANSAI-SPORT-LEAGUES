@@ -17,6 +17,20 @@ export function divisionsOf(sport: SportKey): DivisionKey[] {
   return DIVISIONS.filter((d) => d.sport === sport).map((d) => d.key);
 }
 
+/** Both apps receive a role-filtered division catalogue from Supabase. */
+export function availableDivisions(rows: { id: string }[]): DivisionId[] {
+  const ids = new Set(rows.map((row) => row.id));
+  return DIVISIONS.filter((d) => ids.has(d.id)).map((d) => d.id);
+}
+
+export function selectDivision(ids: DivisionId[], requested: unknown): DivisionId | null {
+  return ids.find((id) => id === requested) ?? ids[0] ?? null;
+}
+
+export function availableSports(ids: DivisionId[]): SportKey[] {
+  return SPORTS.filter((s) => DIVISIONS.some((d) => d.sport === s.key && ids.includes(d.id))).map((s) => s.key);
+}
+
 export function toDivisionId(sport: SportKey, key: DivisionKey): DivisionId | null {
   return DIVISIONS.find((d) => d.sport === sport && d.key === key)?.id ?? null;
 }

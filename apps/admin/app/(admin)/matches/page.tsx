@@ -3,13 +3,14 @@ import Link from 'next/link';
 import { DivisionPicker } from '@/components/DivisionPicker';
 import { MatchRow } from '@/components/MatchRow';
 import { PageHead } from '@/components/PageHead';
-import { divisionFromParam, loadDivision } from '@/lib/data';
+import { loadDivision } from '@/lib/data';
 
 export const metadata = { title: 'แมตช์' };
 
 export default async function Matches({ searchParams }: PageProps<'/matches'>) {
-  const div = divisionFromParam((await searchParams).div);
-  const d = await loadDivision(div);
+  const d = await loadDivision((await searchParams).div);
+  if (!d) return <p className="p-4">ยังไม่มีกีฬาที่เปิดให้จัดการ</p>;
+  const div = d.divisionId;
   const teams = Object.fromEntries(d.teams.map((t) => [t.id, t]));
   const groupName = Object.fromEntries(d.groups.map((g) => [g.id, g.name]));
   const gOf = (id: string | null) => (id ? groupName[teams[id]?.groupId ?? ''] ?? null : null);
@@ -25,7 +26,7 @@ export default async function Matches({ searchParams }: PageProps<'/matches'>) {
       <PageHead title="แมตช์">
         <Link href={`/matches/new?div=${div}`} className="flex h-11 items-center rounded-[10px] bg-navy px-4 font-semibold text-white">+ เพิ่มแมตช์</Link>
       </PageHead>
-      <div className="px-4"><DivisionPicker value={div} /></div>
+      <div className="px-4"><DivisionPicker value={div} divisions={d.divisions} /></div>
       {!d.matches.length && <p className="px-4 py-10 text-center text-ink-2">ยังไม่มีแมตช์ในประเภทนี้</p>}
       {sections.filter((s) => s.list.length).map((s) => (
         <section key={s.title} className="px-3 pt-4">

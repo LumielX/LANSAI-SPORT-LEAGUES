@@ -1,12 +1,13 @@
 import { PageHead } from '@/components/PageHead';
 import { TeamForm } from '@/components/TeamForm';
-import { divisionFromParam, divisionLabel, loadDivision } from '@/lib/data';
+import { divisionLabel, loadDivision } from '@/lib/data';
 
 export const metadata = { title: 'เพิ่มทีม' };
 
 export default async function NewTeam({ searchParams }: PageProps<'/teams/new'>) {
-  const div = divisionFromParam((await searchParams).div);
-  const d = await loadDivision(div);
+  const d = await loadDivision((await searchParams).div, true);
+  if (!d) return <p className="p-4">กีฬานี้ไม่ได้เปิดให้จัดการ</p>;
+  const div = d.divisionId;
   if (!d.season) return <p className="p-4">ยังไม่มีฤดูกาลปัจจุบัน</p>;
   return (
     <>

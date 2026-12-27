@@ -3,7 +3,7 @@
 // for longer than the version poll (~5 s) while the database is read once per change (spec §11).
 import { createClient } from '@supabase/supabase-js';
 import {
-  DIVISIONS, SPORTS, buildBracket, computeGroupTables, groupFixtures, homeSections, showDrawColumn,
+  DIVISIONS, SPORTS, availableDivisions, availableSports, selectDivision, type SportKey, buildBracket, computeGroupTables, groupFixtures, homeSections, showDrawColumn,
   toGroup, toMatch, toRule, toTeam, type GroupRow, type MatchRow, type RuleRow, type TeamRow,
   type BracketSize, type DivisionId, type GroupTable, type Match, type PointsRule, type Team,
 } from '@yorsor/core';
@@ -28,6 +28,7 @@ function must<T>(res: { data: unknown; error: { message: string } | null }): T {
 }
 
 export interface Versions {
+  divisions: DivisionId[];
   season: { id: string; name: string } | null;
   versions: Partial<Record<DivisionId, number>>;
   /** when each division last changed */
@@ -43,29 +44,39 @@ export async function getVersions(): Promise<Versions> {
 
 async function readVersions(): Promise<Versions> {
   const client = db();
-  const season = must<{ id: string; name: string } | null>(await client.from('seasons').select('id, name').eq('is_current', true).maybeSingle());
-  if (!season) return { season: null, versions: {}, updatedAt: {} };
-  const rows = must<{ division_id: string; version: number; updated_at: string }[]>(
-    await client.from('division_versions').select('division_id, version, updated_at').eq('season_id', season.id));
+  // Read the catalogue after the version snapshot. A hide bumps all versions,
+  // so a new version can never be paired with an older list of visible sports.
+  const current = must<{
+    id: string; name: string; division_versions: { division_id: string; version: number; updated_at: string }[];
+  } | null>(await client.from('seasons').select('id, name, division_versions(division_id, version, updated_at)').eq('is_current', true).maybeSingle());
+  const divisions = availableDivisions(must<{ id: string }[]>(await client.from('divisions').select('id')));
+  const rows = current?.division_versions ?? [];
   return {
-    season,
+    divisions,
+    season: current ? { id: current.id, name: current.name } : null,
     versions: Object.fromEntries(rows.map((r) => [r.division_id, Number(r.version)])),
     updatedAt: Object.fromEntries(rows.map((r) => [r.division_id, r.updated_at])),
   };
 }
 
-/**
- * The database's current version of one division, cached for ~1 s per server instance: only consulted when a
- * client reports a version newer than the 5 s cache, so a burst of realtime clients costs ~1 query per second.
- */
-export async function getVersionNow(id: DivisionId): Promise<number> {
-  'use cache';
-  cacheLife({ stale: 1, revalidate: 1, expire: 2 });
-  const client = db();
-  const season = must<{ id: string } | null>(await client.from('seasons').select('id').eq('is_current', true).maybeSingle());
-  if (!season) return 0;
-  const row = must<{ version: number } | null>(await client.from('division_versions').select('version').eq('season_id', season.id).eq('division_id', id).maybeSingle());
-  return Number(row?.version ?? 0);
+export interface PublicDivision {
+  divisionId: DivisionId;
+  seasonId: string | null;
+  version: number;
+  sports: SportKey[];
+  view: DivisionView | null;
+}
+
+/** Shared by server pages and realtime refreshes. Never read a hidden division. */
+export async function getPublicDivision(v: Versions, requested: DivisionId): Promise<PublicDivision> {
+  const selected = selectDivision(v.divisions, requested);
+  // When both sports are hidden, keep listening for the next settings change.
+  const divisionId = selected ?? requested;
+  const version = v.versions[divisionId] ?? 0;
+  return {
+    divisionId, version, seasonId: v.season?.id ?? null, sports: availableSports(v.divisions),
+    view: selected ? await getDivisionView(v.season, selected, version, v.updatedAt[selected] ?? null) : null,
+  };
 }
 
 export interface DivisionView {
@@ -95,7 +106,7 @@ const labelsOf = (id: DivisionId) => {
 };
 
 /** Everything a division page needs, computed once per (season, division, version). */
-export async function getDivisionView(
+async function getDivisionView(
   season: { id: string; name: string } | null, id: DivisionId, version: number, updatedAt: string | null,
 ): Promise<DivisionView> {
   'use cache';
@@ -143,18 +154,19 @@ export async function getDivisionView(
 }
 
 export interface CardMatch { match: Match; home: Team | null; away: Team | null; divisionId: DivisionId; groupName: string | null }
-export interface HomeView { key: string; live: CardMatch[]; dayKey: string | null; today: CardMatch[]; latest: CardMatch[] }
+export interface HomeView { sports: SportKey[]; key: string; live: CardMatch[]; dayKey: string | null; today: CardMatch[]; latest: CardMatch[] }
 
 /** Home page lists across every division; cached per (home key = season + all versions, Bangkok day). */
-export async function getHomeView(season: { id: string; name: string } | null, key: string, todayKey: string): Promise<HomeView> {
+export async function getHomeView(season: { id: string; name: string } | null, key: string, todayKey: string, divisions: DivisionId[]): Promise<HomeView> {
   'use cache';
   cacheLife({ stale: 30, revalidate: 3600, expire: 86400 });
-  if (!season) return { key, live: [], dayKey: null, today: [], latest: [] };
+  const sports = availableSports(divisions);
+  if (!season || !sports.length) return { key, sports, live: [], dayKey: null, today: [], latest: [] };
   const client = db();
   const [teamsRes, matchesRes, groupsRes] = await Promise.all([
-    client.from('teams').select(TEAM_COLS).eq('season_id', season.id),
-    client.from('matches').select(MATCH_COLS).eq('season_id', season.id),
-    client.from('groups').select('id, name').eq('season_id', season.id),
+    client.from('teams').select(TEAM_COLS).eq('season_id', season.id).in('division_id', divisions),
+    client.from('matches').select(MATCH_COLS).eq('season_id', season.id).in('division_id', divisions),
+    client.from('groups').select('id, name').eq('season_id', season.id).in('division_id', divisions),
   ]);
   const teamRows = must<(TeamRow & { division_id: string })[]>(teamsRes);
   const teams = new Map(teamRows.map((r) => [r.id, toTeam(r, SUPABASE_URL)]));
@@ -166,14 +178,14 @@ export async function getHomeView(season: { id: string; name: string } | null, k
       groupName: m.stage === 'group' && home?.groupId ? groupName.get(home.groupId) ?? null : null };
   };
   const s = homeSections(matches, `${todayKey}T00:00:00+07:00`, 8);
-  return { key, live: s.live.map(card), dayKey: s.dayKey, today: s.today.map(card), latest: s.latest.map(card) };
+  return { key, sports, live: s.live.map(card), dayKey: s.dayKey, today: s.today.map(card), latest: s.latest.map(card) };
 }
 
 export function versionKeyOf(v: Versions): string {
   return homeKey(v.season?.id ?? null, v.versions);
 }
 
-/** All versions, cached ~1 s: consulted only when a home client reports a key ahead of the 5 s cache. */
+/** All versions, cached ~1 s: consulted only when a client reports a key ahead of the 5 s cache. */
 export async function getVersionsNow(): Promise<Versions> {
   'use cache';
   cacheLife({ stale: 1, revalidate: 1, expire: 2 });

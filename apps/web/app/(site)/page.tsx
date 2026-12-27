@@ -9,7 +9,7 @@ async function Lists() {
   await connection(); // "today" depends on the request time
   const todayKey = bangkokDateKey(new Date().toISOString());
   const versions = await getVersions();
-  const data = await getHomeView(versions.season, versionKeyOf(versions), todayKey);
+  const data = await getHomeView(versions.season, versionKeyOf(versions), todayKey, versions.divisions);
   return <LiveHome initial={data} todayKey={todayKey} />;
 }
 
@@ -27,16 +27,6 @@ export default function Home() {
           </nav>
         </div>
       </header>
-      <section className="relative bg-navy-deep px-5 pb-7 pt-6 text-center text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[5px] after:bg-gold">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/school-logo-512.webp" alt="ตราโรงเรียนหาดใหญ่วิทยาลัยสมบูรณ์กุลกันยา" width={112} height={112} className="mx-auto mb-3 size-28" fetchPriority="high" />
-        <h1 className="text-[36px] font-extrabold leading-[1.1]">LANSAI <span className="whitespace-nowrap"><span className="text-gold">SPORT</span> LEAGUES</span></h1>
-        <p className="mt-2 text-[14px] text-[#c3d1ea]">การแข่งขันกีฬาภายใน · ฟุตซอล · บาสเกตบอล</p>
-        <div className="mx-auto mt-5 flex max-w-sm gap-2.5">
-          <Link href="/standings" className="flex h-12 flex-1 items-center justify-center rounded-[10px] bg-gold text-[15px] font-semibold text-navy-ink">ดูอันดับ</Link>
-          <Link href="/fixtures" className="flex h-12 flex-1 items-center justify-center rounded-[10px] border-[1.5px] border-white/55 text-[15px] font-semibold text-white">ดูตารางแข่ง</Link>
-        </div>
-      </section>
       <main>
         <Suspense fallback={<div className="mx-auto max-w-2xl animate-pulse space-y-3 px-3 pt-6"><div className="h-32 rounded-card bg-white/70" /><div className="h-32 rounded-card bg-white/70" /></div>}>
           <Lists />
